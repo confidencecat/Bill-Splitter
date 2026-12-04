@@ -88,10 +88,10 @@ const App: React.FC = () => {
         return;
     }
     
+    const originalStyle = element.style.cssText;
     try {
       setIsSaving(true);
       // Add padding and background for the capture
-      const originalStyle = element.style.cssText;
       element.style.padding = '60px';
       element.style.backgroundColor = '#f1f5f9';
       element.style.borderRadius = '20px'; // Optional: add rounded corners to the background itself if desired, but standard rectangular image is fine. Let's stick to padding.
@@ -103,9 +103,6 @@ const App: React.FC = () => {
         logging: false
       });
 
-      // Restore style
-      element.style.cssText = originalStyle;
-
       const link = document.createElement('a');
       const date = new Date().toISOString().split('T')[0];
       link.download = `dutch-pay-receipts-${date}.png`;
@@ -115,6 +112,7 @@ const App: React.FC = () => {
       console.error('Image save failed:', err);
       alert('이미지 저장 중 오류가 발생했습니다.');
     } finally {
+      element.style.cssText = originalStyle;
       setIsSaving(false);
     }
   };

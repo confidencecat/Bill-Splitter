@@ -14,7 +14,7 @@ const InputBar: React.FC<InputBarProps> = ({ people, onAddItem }) => {
   // Default select all people when component mounts or people change
   useEffect(() => {
     setSelectedPeople(people.map(p => p.id));
-  }, [people]);
+  }, [people.length]);
 
   const togglePerson = (id: string) => {
     setSelectedPeople(prev => 
@@ -36,7 +36,7 @@ const InputBar: React.FC<InputBarProps> = ({ people, onAddItem }) => {
     e.preventDefault();
     const numPrice = parseInt(price.replace(/,/g, ''), 10);
     
-    if (!name.trim() || isNaN(numPrice) || selectedPeople.length === 0) {
+    if (!name.trim() || isNaN(numPrice) || numPrice <= 0 || selectedPeople.length === 0) {
       return;
     }
 
@@ -70,6 +70,7 @@ const InputBar: React.FC<InputBarProps> = ({ people, onAddItem }) => {
               <label className="block text-xs font-semibold text-slate-500 mb-1 ml-1">가격 (₩)</label>
               <input
                 type="number"
+                min="1"
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
                 placeholder="0"

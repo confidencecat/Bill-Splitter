@@ -32,9 +32,10 @@ const ReceiptCard: React.FC<ReceiptCardProps> = ({ person, items, bankName, acco
     if (!cardRef.current || isSaving) return;
 
     setIsSaving(true);
+    const card = cardRef.current;
+    const originalStyle = card.style.cssText;
     try {
       // Add padding and background for the capture
-      const originalStyle = cardRef.current.style.cssText;
       cardRef.current.style.padding = '40px';
       cardRef.current.style.backgroundColor = '#f1f5f9';
       cardRef.current.style.borderRadius = '16px';
@@ -46,9 +47,6 @@ const ReceiptCard: React.FC<ReceiptCardProps> = ({ person, items, bankName, acco
         useCORS: true,
       });
 
-      // Restore style
-      cardRef.current.style.cssText = originalStyle;
-
       const link = document.createElement('a');
       const date = new Date().toISOString().split('T')[0];
       link.download = `${person.name}_receipt_${date}.png`;
@@ -58,6 +56,7 @@ const ReceiptCard: React.FC<ReceiptCardProps> = ({ person, items, bankName, acco
       console.error('Failed to save individual receipt:', err);
       alert('영수증 저장에 실패했습니다.');
     } finally {
+      card.style.cssText = originalStyle;
       setIsSaving(false);
     }
   };
@@ -69,7 +68,7 @@ const ReceiptCard: React.FC<ReceiptCardProps> = ({ person, items, bankName, acco
         data-html2canvas-ignore="true"
         onClick={handleSave}
         disabled={isSaving}
-        className="absolute top-0 right-0 z-20 p-2 bg-slate-800 text-white rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all scale-90 hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="absolute top-0 right-0 z-20 p-2 bg-slate-800 text-white rounded-full shadow-lg md:opacity-0 md:group-hover:opacity-100 transition-all scale-90 hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed"
         title={`${person.name} 영수증 저장`}
       >
         {isSaving ? <Loader2 className="animate-spin w-4 h-4" /> : <Download className="w-4 h-4" />}

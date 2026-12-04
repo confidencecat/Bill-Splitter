@@ -37,10 +37,10 @@ const TotalListModal: React.FC<TotalListModalProps> = ({
     if (!cardRef.current || isSaving) return;
 
     setIsSaving(true);
+    // Clone the node to capture full height without scrollbars
+    const element = cardRef.current;
+    const clone = element.cloneNode(true) as HTMLElement;
     try {
-      // Clone the node to capture full height without scrollbars
-      const element = cardRef.current;
-      const clone = element.cloneNode(true) as HTMLElement;
       
       // Setup clone styles to expand full content
       clone.style.position = 'fixed';
@@ -75,8 +75,6 @@ const TotalListModal: React.FC<TotalListModalProps> = ({
         useCORS: true
       });
 
-      document.body.removeChild(clone);
-
       const link = document.createElement('a');
       const date = new Date().toISOString().split('T')[0];
       link.download = `total-list-${date}.png`;
@@ -86,6 +84,7 @@ const TotalListModal: React.FC<TotalListModalProps> = ({
       console.error('Failed to save total list:', err);
       alert('이미지 저장에 실패했습니다.');
     } finally {
+      clone.remove();
       setIsSaving(false);
     }
   };
