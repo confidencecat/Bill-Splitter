@@ -175,7 +175,7 @@ const App: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 font-sans pb-[350px] md:pb-[250px]">
+    <div className="min-h-screen bg-slate-100 font-sans pb-[220px] md:pb-[250px]">
       
       {/* Top Navbar: z-index increased to 100 to ensure it stays on top of receipt cards */}
       <nav className="bg-white border-b border-slate-200 sticky top-0 z-[100] px-4 py-3 flex justify-between items-center shadow-sm">
@@ -211,7 +211,7 @@ const App: React.FC = () => {
       </nav>
 
       {/* Name Editing Area */}
-      <div className="max-w-7xl mx-auto px-4 py-6 overflow-x-auto">
+      <div className="max-w-7xl mx-auto px-4 py-4 md:py-6 overflow-x-auto no-scrollbar">
         <div className="flex gap-3 pb-2 items-center">
            <div className="flex items-center text-slate-400 mr-2 flex-shrink-0">
              <Users size={20} />
@@ -222,7 +222,7 @@ const App: React.FC = () => {
                 value={person.name}
                 onChange={(e) => updatePersonName(person.id, e.target.value)}
                 placeholder="이름 입력"
-                className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:text-indigo-600 w-24 focus:w-32 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:text-indigo-600 flex-shrink-0 text-base md:text-sm w-24 focus:w-32 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500"
              />
            ))}
         </div>
@@ -230,7 +230,7 @@ const App: React.FC = () => {
 
       {/* Receipt Grid */}
       <div id="receipts-grid" className="max-w-7xl mx-auto px-4 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-8 items-start">
           {people.map((person) => (
             <ReceiptCard 
               key={person.id} 

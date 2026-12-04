@@ -90,10 +90,10 @@ const TotalListModal: React.FC<TotalListModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-[110] flex items-end md:items-center justify-center md:p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
       <div 
         ref={cardRef} 
-        className="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
+        className="bg-white w-full max-w-md rounded-t-2xl md:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
       >
         
         {/* Header */}
@@ -147,7 +147,7 @@ const TotalListModal: React.FC<TotalListModalProps> = ({
                     e.stopPropagation();
                     onDeleteItem(item.id);
                   }}
-                  className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 text-slate-400 hover:bg-red-500 hover:text-white transition-all self-center flex-shrink-0"
+                  className="flex items-center justify-center w-10 h-10 md:w-8 md:h-8 rounded-lg bg-slate-100 text-slate-400 hover:bg-red-500 hover:text-white transition-all self-center flex-shrink-0"
                   title="항목 삭제"
                 >
                   <X size={16} strokeWidth={3} />
@@ -158,7 +158,7 @@ const TotalListModal: React.FC<TotalListModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-5 border-t border-slate-100 bg-slate-50">
+        <div className="p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-slate-100 bg-slate-50">
           <div className="flex justify-between items-end">
             <span className="text-slate-500 font-medium">총 합계</span>
             <span className="text-2xl font-black text-slate-900">

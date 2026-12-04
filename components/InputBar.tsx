@@ -49,32 +49,37 @@ const InputBar: React.FC<InputBarProps> = ({ people, onAddItem }) => {
   };
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 p-4 pointer-events-none">
-      <div className="max-w-4xl mx-auto bg-white/95 backdrop-blur-md border border-slate-200 shadow-2xl rounded-2xl p-4 md:p-6 transition-all ring-1 ring-slate-900/5 pointer-events-auto">
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <div className="fixed bottom-0 left-0 right-0 z-50 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:p-4 pointer-events-none">
+      <div className="max-w-4xl mx-auto bg-white/95 backdrop-blur-md border border-slate-200 shadow-2xl rounded-2xl p-3 md:p-6 transition-all ring-1 ring-slate-900/5 pointer-events-auto">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3 md:gap-4">
           
           {/* Inputs Row */}
-          <div className="flex flex-col md:flex-row gap-3">
-            <div className="flex-1">
-              <label className="block text-xs font-semibold text-slate-500 mb-1 ml-1">상품 이름</label>
+          <div className="flex flex-row gap-2 md:gap-3">
+            <div className="flex-1 min-w-0">
+              <label htmlFor="item-name" className="sr-only md:not-sr-only md:block text-xs font-semibold text-slate-500 mb-1 ml-1">상품 이름</label>
               <input
+                id="item-name"
                 type="text"
+                enterKeyHint="next"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="예: 삼겹살, 소주"
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-colors text-slate-900 placeholder-slate-400"
+                placeholder="상품 (예: 삼겹살)"
+                className="w-full px-3 py-2.5 md:px-4 md:py-3 text-base bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-colors text-slate-900 placeholder-slate-400"
               />
             </div>
             
-            <div className="w-full md:w-48">
-              <label className="block text-xs font-semibold text-slate-500 mb-1 ml-1">가격 (₩)</label>
+            <div className="w-32 md:w-48 flex-shrink-0">
+              <label htmlFor="item-price" className="sr-only md:not-sr-only md:block text-xs font-semibold text-slate-500 mb-1 ml-1">가격 (₩)</label>
               <input
+                id="item-price"
                 type="number"
+                inputMode="numeric"
+                enterKeyHint="done"
                 min="1"
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
-                placeholder="0"
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-mono text-right focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-colors text-slate-900 placeholder-slate-400"
+                placeholder="가격 ₩"
+                className="w-full px-3 py-2.5 md:px-4 md:py-3 text-base bg-slate-50 border border-slate-200 rounded-xl font-mono text-right focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-colors text-slate-900 placeholder-slate-400"
               />
             </div>
 
@@ -90,26 +95,26 @@ const InputBar: React.FC<InputBarProps> = ({ people, onAddItem }) => {
           </div>
 
           {/* People Selection Row */}
-          <div className="flex flex-col md:flex-row gap-3 items-start md:items-center">
-             <div className="flex items-center gap-2 mb-1 md:mb-0">
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">분담 대상:</span>
+          <div className="flex flex-row gap-2 md:gap-3 items-center">
+             <div className="flex items-center gap-2 flex-shrink-0">
+                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">분담<span className="hidden md:inline"> 대상</span>:</span>
                 <button 
                   type="button" 
                   onClick={handleSelectAll}
-                  className="text-xs text-indigo-500 hover:text-indigo-700 underline font-medium"
+                  className="text-xs text-indigo-500 hover:text-indigo-700 underline font-medium py-1 whitespace-nowrap"
                 >
                   {selectedPeople.length === people.length ? '전체 해제' : '전체 선택'}
                 </button>
              </div>
 
-             <div className="flex flex-wrap gap-2 flex-1">
+             <div className="flex gap-2 flex-1 min-w-0 overflow-x-auto no-scrollbar md:flex-wrap md:overflow-visible">
                 {people.map(person => (
                   <button
                     key={person.id}
                     type="button"
                     onClick={() => togglePerson(person.id)}
                     className={`
-                      px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 border
+                      flex-shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 border
                       ${selectedPeople.includes(person.id)
                         ? 'bg-indigo-100 border-indigo-200 text-indigo-700 shadow-sm'
                         : 'bg-white border-slate-200 text-slate-400 hover:border-slate-300'}
